@@ -65,11 +65,16 @@
   object-fit:cover;
   display:block;
 }
+.hero-inner {
+  position: relative;
+  z-index: 1;   /* keeps text above overlay */
+}
 .hero::after {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(to top, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 100%);
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.25) 40%, rgba(0,0,0,0) 100%);
+  z-index: 0;   /* make sure overlay sits behind text */
 }
 .hero-content {
   position:absolute;
@@ -159,7 +164,7 @@
     <div class="hero-content">
       <div class="hero-inner">
         <span class="eyebrow">Residential / Exterior & Interior Finishes</span>
-        <h2 class="title-lg" style="margin-top:8px">Al Barsha Courtyard Home</h2>
+        <h2 class="title-lg" style="margin-top:8px">Courtyard Home</h2>
         <p class="tagline">Warm neutral palette, textured finishes, and low-VOC paints across 7,500 sq. ft.</p>
       </div>
     </div>
